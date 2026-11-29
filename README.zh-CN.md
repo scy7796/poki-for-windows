@@ -6,7 +6,7 @@
 
 <p align="center">
   在 Windows 电脑上通过 MCP 操作真实的 iPhone：截图、读无障碍树、OCR、点击、打字、滑动。<br>
-  <a href="https://github.com/JosssphZhou/poki">Poki</a> 的社区移植版，原版运行在 macOS 上；已同步到上游 main 2026-11-11 的 <code>f8439b5</code>。由 <a href="https://github.com/scy7796">Chenyu Shi</a> 移植和维护。
+  <a href="https://github.com/JosssphZhou/poki">Poki</a> 的社区移植版，原版运行在 macOS 上；已同步到上游 main 2026-11-11 的 <code>f8439b5</code>。Windows 移植由 <a href="https://github.com/scy7796">Chenyu Shi</a> 完成并维护。
 </p>
 
 <p align="center">
@@ -97,7 +97,7 @@ claude mcp add --scope user poki-mcp -- node "$PWD\src\stdio.mjs"
 
 ## 与 Poki 的关系
 
-Poki 由 [Joseph Zhou](https://github.com/JosssphZhou)（X 上是 [@openmys](https://x.com/openmys)）和贡献者编写，官网是 [poki.bot](https://poki.bot)。本仓库保留了 Poki 的提交历史和 AGPL-3.0-only 许可证，在 v0.1.1 的基础上加了 Windows 移植。Poki 的维护者手上没有 Windows 机器可以测试，所以请这个移植版放在单独的仓库里。移植是我（[Chenyu Shi](https://github.com/scy7796)）做的，也由我在这里维护。跟 Windows 无关的那个修复已经提回上游：[JosssphZhou/poki#39](https://github.com/JosssphZhou/poki/pull/39)。
+Poki 由 [Joseph Zhou](https://github.com/JosssphZhou)（X 上是 [@openmys](https://x.com/openmys)）和贡献者编写，官网是 [poki.bot](https://poki.bot)。本仓库保留了 Poki 的提交历史和 AGPL-3.0-only 许可证，在 v0.1.1 的基础上加了 Windows 移植。Poki 的维护者手上没有 Windows 机器可以测试，所以请这个移植版放在单独的仓库里。上游代码和提交历史属于 Joseph Zhou 和本仓库里列出的贡献者。Windows 移植是我（[Chenyu Shi](https://github.com/scy7796)）做的，也由我在这里维护。跟 Windows 无关的修复已经提回上游：[JosssphZhou/poki#39](https://github.com/JosssphZhou/poki/pull/39)、[#57](https://github.com/JosssphZhou/poki/pull/57) 和 [#58](https://github.com/JosssphZhou/poki/pull/58)。
 
 Poki 原来的说明保留为 [README.poki.md](README.poki.md) 和各语言版本（`README.poki.zh-CN.md` 等）。移植的设计说明在 [docs/windows.md](docs/windows.md)。
 

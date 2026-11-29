@@ -9,7 +9,7 @@ Windows 11 host against a real iPhone.
 ## The one prerequisite nobody expects: the Apple USB service
 
 macOS runs `usbmuxd` and every helper dials `/var/run/usbmuxd`. Windows has no such
-socket. `idevice` handles this itself — `UsbmuxdAddr::default()` returns a TCP address
+socket. `idevice` handles this itself, so `UsbmuxdAddr::default()` returns a TCP address
 on non-Unix hosts:
 
 ```rust
@@ -68,7 +68,7 @@ node bin/call.mjs poki_mcp_status
 Being on the same network is not enough. usbmuxd finds a phone over Wi-Fi only when the
 phone advertises `_apple-mobdev2._tcp`, which it does only after this host is allowed to
 connect over Wi-Fi. That permission lives on the device, and the only way to set it is a
-lockdown session — so the cable is needed exactly once:
+lockdown session, so the cable is needed exactly once:
 
 ```powershell
 # with the iPhone connected over USB and unlocked
@@ -157,7 +157,7 @@ the platform directly.
 | `src/os.mjs` | New. `isWin`, `exe`, `python`, `owned`, `killTree`, `mediaDirectory`, `applicationData`. |
 | `src/config.mjs` | State directory per platform; `nativeBin`, `simulatorBin` and the OCR executor are exported instead of being rebuilt at each call site. |
 | `src/plist.mjs` | New. A binary and XML property-list reader, because `plutil` is macOS-only and an `.ipa` carries a binary `Info.plist`. |
-| `src/work.mjs` | `killTree` instead of `process.kill(-pid)`; `windowsHide`; **`signal` is no longer handed to `execFile`** — see below. |
+| `src/work.mjs` | `killTree` instead of `process.kill(-pid)`; `windowsHide`; **`signal` is no longer handed to `execFile`** (see below). |
 | `native/devices.py` | Unix socket on Unix, `127.0.0.1:27015` elsewhere, `USBMUXD_SOCKET_ADDRESS` honoured. |
 | `src/device.mjs` | Uses `python`, `nativeBin` and the platform OCR executor. |
 | `src/platform.mjs` | Simulator inventory, `devicectl`, `ditto`, `plutil`, `xcodebuild`, `atos` and app containers are gated; `.ipa` work uses `tar` and `src/plist.mjs`; `terminate_app` uses `app_service processes`/`signal`; crashes use `crash_logs`. |
@@ -174,7 +174,7 @@ the platform directly.
 ### The orphaned helper
 
 `execute()` used to pass its abort signal into `execFile`. Node's own abort handling
-then killed *the child it started* — the leader of the tree — and everything that
+then killed *the child it started* (the leader of the tree) and everything that
 helper had launched was orphaned. On macOS the process group covered for it; on
 Windows nothing did, and every cancelled call left a `poki-native.exe` behind
 (35 orphans after one test run). The signal is now handled by the `abort` listener
@@ -199,7 +199,7 @@ Wireless devices are not on this list: they work through RemotePairing as descri
 `interaction.mjs` runs OCR whenever accessibility misses, and pools the screen after
 every input, so a recognizer that takes seconds is a functional problem: the five
 second patience window would expire before the answer arrived. `native/ocr_win.py`
-prints the same JSON an `ocr.swift` build does — `{text, confidence, x, y, width,
+prints the same JSON an `ocr.swift` build does: `{text, confidence, x, y, width,
 height}` in the pixels of the image it was given.
 
 ### One engine is enough, and it took three measurements to find it
@@ -221,7 +221,7 @@ OCR got `公众号` and `下午 4:56` wrong, and it is the one that splits Chine
 characters; the same model on the CPU was accurate but five times slower.
 
 **DirectML is what made one engine possible.** It runs the same ONNX graphs on the GPU,
-so the accurate engine became the fast one too — 202 ms and 7 of 7, against 203 ms and
+so the accurate engine became the fast one too: 202 ms and 7 of 7, against 203 ms and
 5 of 7 for the system recognizer. OpenVINO, on the other hand, was slower than the CPU
 build for both model sizes on this Intel Core Ultra 9, so it is not used.
 
@@ -318,8 +318,8 @@ What the rest is, and what does not help:
   plain bytes over usbmuxd; the TLS client only matters for remote pairing. Swapping to
   `aws-lc` would not make actions faster, and on this host it cannot be built anyway
   without the MSVC C++ workload.
-* **Defender scanning is not measurable here** — process startup for both helpers is
-  about 18 ms — but adding the checkout to the exclusion list still needs an
+* **Defender scanning is not measurable here** (process startup for both helpers is
+  about 18 ms), but adding the checkout to the exclusion list still needs an
   administrator, which this shell is not. If a machine with admin shows slow spawns,
   that is the first thing to exclude:
   `Add-MpPreference -ExclusionPath <checkout>`.

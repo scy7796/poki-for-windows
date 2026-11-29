@@ -6,7 +6,7 @@
 
 <p align="center">
   Drive a real iPhone from a Windows PC through MCP: screenshots, the accessibility tree, OCR, taps, typing and swipes.<br>
-  A community port of <a href="https://github.com/JosssphZhou/poki">Poki</a>, which targets macOS; in step with upstream main as of 2026-11-11 (<code>f8439b5</code>). Built and maintained by <a href="https://github.com/scy7796">Chenyu Shi</a>.
+  A community port of <a href="https://github.com/JosssphZhou/poki">Poki</a>, which targets macOS; in step with upstream main as of 2026-11-11 (<code>f8439b5</code>). Ported to Windows and maintained by <a href="https://github.com/scy7796">Chenyu Shi</a>.
 </p>
 
 <p align="center">
@@ -97,7 +97,7 @@ From a real task log: setting up an iOS Shortcuts automation took 38 UI steps, a
 
 ## Relationship to Poki
 
-Poki is written by [Joseph Zhou](https://github.com/JosssphZhou) ([@openmys](https://x.com/openmys) on X) and contributors; its site is [poki.bot](https://poki.bot). This repository keeps Poki's history and its AGPL-3.0-only license, and adds the Windows port on top of v0.1.1. Poki's maintainers have no Windows machine to test on, so they asked for the port to live in its own repository. I ([Chenyu Shi](https://github.com/scy7796)) wrote the port and maintain it here. The fix that is not Windows-specific went back upstream as [JosssphZhou/poki#39](https://github.com/JosssphZhou/poki/pull/39).
+Poki is written by [Joseph Zhou](https://github.com/JosssphZhou) ([@openmys](https://x.com/openmys) on X) and contributors; its site is [poki.bot](https://poki.bot). This repository keeps Poki's history and its AGPL-3.0-only license, and adds the Windows port on top of v0.1.1. Poki's maintainers have no Windows machine to test on, so they asked for the port to live in its own repository. Upstream code and its commit history belong to Joseph Zhou and the contributors listed in [README.poki.md](README.poki.md). I ([Chenyu Shi](https://github.com/scy7796)) wrote the Windows port and maintain it here. Fixes that are not Windows-specific went back upstream as [JosssphZhou/poki#39](https://github.com/JosssphZhou/poki/pull/39), [#57](https://github.com/JosssphZhou/poki/pull/57), and [#58](https://github.com/JosssphZhou/poki/pull/58).
 
 Poki's own READMEs are kept as [README.poki.md](README.poki.md) and its translations (`README.poki.zh-CN.md` and so on). The port's design notes are in [docs/windows.md](docs/windows.md).
 
